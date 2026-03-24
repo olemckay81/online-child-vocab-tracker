@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Child Vocabulary Dictionary{% endblock %}</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+    <body>
+        <header>
+            {% block header %}
+            <h1>Online Child Dictionary</h1>
+            {% endblock %}
+        </header>
+        <div class="container">
+            <form id="word-form" method="POST" action="{% url 'add_word' %}">
+                {% csrf_token %}
+                <label>Enter word or phrase: </label>
+                <input type="text" id="phrase" name="word">
+                <button type="submit" value="Submit">Add</button>
+                <br>
+                {% for child in children %}
+                    <input type="radio" id="{{ child.childName }}" name="name" value="{{ child.childName }}">
+                    <label for="{{ child.childName }}">{{ child.childName }}</label><br>
+                {% endfor %}
+            </form>
+            {% block content %}
+                <h2>Children Word Count</h2>
+                {% for child in children %}
+                    <p>{{ child.childName }} currently knows <b>{{ child.word_set.count }}</b> words.</p>
+                {% endfor %}
+                {% for child in children %}
+                    <details class="dictionary">
+                        <summary>{{ child.childName }} Dictionary</summary>
+                        {% for word in child.word_set.all %}
+                            <div class="word">{{ word.word }}</div>
+                        {% endfor %}
+                    </details>
+                {% endfor %}
+            {% endblock %}
+        </div>
+        <footer>
+            {% block footer %}
+            &copy; {{ year|default:2026 }} Vocabulary Logger. All rights reserved.
+            {% endblock %}
+        </footer>
+    </body>
+</html>

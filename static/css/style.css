@@ -1,0 +1,132 @@
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* --- Page Layout --- */
+body {
+    background: #f7f9fc;
+    color: #333;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+header, footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #444;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #2a4d8f;
+}
+
+/* --- Container --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* --- Form Styling --- */
+#word-form {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #eef3ff;
+    border-radius: 10px;
+}
+
+#word-form label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+#word-form input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    width: 60%;
+    margin-bottom: 10px;
+}
+
+#word-form button {
+    padding: 8px 16px;
+    background: #2a4d8f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#word-form button:hover {
+    background: #1d3766;
+}
+
+/* --- Radio Buttons --- */
+#word-form input[type="radio"] {
+    margin-right: 6px;
+}
+
+#word-form label[for] {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+/* --- Section Titles --- */
+h2 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #2a4d8f;
+    border-bottom: 2px solid #dce3f5;
+    padding-bottom: 5px;
+}
+
+/* --- Word Entries --- */
+.word {
+    padding: 6px 10px;
+    background: #f1f5ff;
+    border-left: 4px solid #2a4d8f;
+    margin-bottom: 6px;
+    border-radius: 4px;
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+details.dictionary {
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #f1f5ff;
+    border-radius: 8px;
+    border: 1px solid #d0d8f0;
+}
+
+details.dictionary summary {
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 6px;
+    color: #2a4d8f;
+}
+
+details.dictionary[open] summary {
+    color: #1d3766;
+}
+
+details.dictionary .word {
+    margin-left: 15px;
+    margin-top: 6px;
+}
